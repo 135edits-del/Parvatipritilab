@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parvati Priti Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins',sans-serif;
+            background: #f8f6f2;
+            color: #333;
+        }
+        header {
+            background: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 2em;
+            font-weight: 600;
+            color: #333;
+        }
+        .hero {
+            background: linear-gradient(135deg, #ffe4e1 0%, #ffd700 100%);
+            color: #333;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin: 0;
+            font-family: 'Dancing Script', cursive;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+        .products {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            width: 260px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .card h3 {
+            margin: 15px 0;
+            color: #333;
+        }
+        .price {
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin: 10px 0;
+        }
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        .categories button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .categories button:hover {
+            background: #ff1493;
+        }
+        .cart {
+            padding: 50px 20px;
+            background: #fff;
+            text-align: center;
+        }
+        .cart input, .cart textarea {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 10px auto;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">Parvati Priti Lab</div>
+</header>
+<section class="hero fade-in">
+    <h1>Luxury Nails &amp; Timeless Jewellery</h1>
+    <p>Select your favourite and place order directly</p>
+</section>
+<section class="products fade-in">
+    <h2>Our Collection</h2>
+    <div class="categories">
+        <button onclick="filterProducts('all')">All</button>
+        <button onclick="filterProducts('nails')">Nails</button>
+        <button onclick="filterProducts('jewelry')">Jewelry</button>
+    </div>
+    <div class="grid">
+        <div class="card" data-category="nails">
+            <img src="https://images.pexels.com/photos/3997384/pexels-photo-3997384.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Premium Glossy Nails">
+            <h3>Premium Glossy Nails</h3>
+            <div class="price">₹349</div>
+            <button onclick="addToCart('Premium Glossy Nails',349)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="jewelry">
+            <img src="https://images.pexels.com/photos/4595723/pexels-photo-4595723.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Gold Plated Necklace">
+            <h3>Gold Plated Necklace</h3>
+            <div class="price">₹599</div>
+            <button onclick="addToCart('Gold Plated Necklace',599)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="jewelry">
+            <img src="https://images.pexels.com/photos/2849743/pexels-photo-2849743.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Diamond Earrings">
+            <h3>Diamond Earrings</h3>
+            <div class="price">₹299</div>
+            <button onclick="addToCart('Diamond Earrings',299)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="nails">
+            <img src="https://images.pexels.com/photos/13038494/pexels-photo-13038494.jpeg?w=300&h=300&fit=crop&auto=compress" alt="French Tip Nails">
+            <h3>French Tip Nails</h3>
+            <div class="price">₹399</div>
+            <button onclick="addToCart('French Tip Nails',399)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="jewelry">
+            <img src="https://images.pexels.com/photos/16304551/pexels-photo-16304551.jpeg?w=300&h=300&fit=crop" alt="Silver Bracelet">
+            <h3>Silver Bracelet</h3>
+            <div class="price">₹499</div>
+            <button onclick="addToCart('Silver Bracelet',499)">Add to Cart</button>
+        </div>
+        <div class="card" data-category="jewelry">
+            <img src="https://images.pexels.com/photos/10556215/pexels-photo-10556215.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="Pearl Necklace">
+            <h3>Pearl Necklace</h3>
+            <div class="price">₹699</div>
+            <button onclick="addToCart('Pearl Necklace',699)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+<section class="cart fade-in">
+    <h2>Your Order</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <h3>Customer Details</h3>
+    <input type="text" id="name" placeholder="Full Name" required="">
+    <input type="text" id="phone" placeholder="Phone Number" required="">
+    <textarea id="address" placeholder="Delivery Address" required=""></textarea>
+    <button onclick="placeOrder()">Place Order</button>
+    <div id="successMessage" style="margin-top:15px;color:green;"></div>
+</section>
+<footer>
+    © 2026 Parvati Priti Lab | Secure Luxury Shopping
+</footer>
+<script>
+let cart = [];
+let total = 0;
+function addToCart(name, price){
+    cart.push({name,price});
+    total += price;
+    updateCart();
+}
+function updateCart(){
+    let cartDiv = document.getElementById("cartItems");
+    cartDiv.innerHTML = "";
+    cart.forEach(item=>{
+        cartDiv.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+    });
+    document.getElementById("total").innerText = total;
+}
+function placeOrder(){
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    if(name && phone && address && cart.length>0){
+        document.getElementById("successMessage").innerText =
+        "Thank you "+name+"! Your order has been placed successfully.";
+        cart = [];
+        total = 0;
+        updateCart();
+    } else {
+        alert("Please fill all details and add product.");
+    }
+}
+function filterProducts(category) {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
